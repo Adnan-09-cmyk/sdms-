@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar glass-panel">
+        <div class="brand">
+            <i class="fas fa-shield-alt"></i> SDMS
+        </div>
+        <div class="user-profile">
+            <div class="avatar">{{ username[0] | upper }}</div>
+            <div class="user-info">
+                <span class="name">{{ username }}</span>
+                <span class="status"><i class="fas fa-circle"></i> RSA Secured</span>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="active" data-tab="my-files"><i class="fas fa-folder"></i> My Files</a>
+            <a href="#" data-tab="shared-files"><i class="fas fa-share-alt"></i> Shared with Me</a>
+        </nav>
+        <div class="sidebar-footer" style="margin-top:auto;">
+            <a href="/logout" class="btn btn-outline" style="width:100%; text-align:center;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar glass-panel">
+            <h1>Dashboard</h1>
+            <div class="actions">
+                <button class="btn btn-primary" onclick="openUploadModal()">
+                    <i class="fas fa-cloud-upload-alt"></i> Secure Upload
+                </button>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <div id="my-files" class="tab-content active">
+                <div class="section-header">
+                    <h2>Your Encrypted Files</h2>
+                    <p>AES-256 encrypted, integrity verified by SHA-256</p>
+                </div>
+                <div class="file-grid" id="my-files-grid">
+                    <!-- Files injected by JS -->
+                </div>
+            </div>
+
+            <div id="shared-files" class="tab-content">
+                <div class="section-header">
+                    <h2>Shared With You</h2>
+                    <p>Files encrypted with your RSA Public Key</p>
+                </div>
+                <div class="file-grid" id="shared-files-grid">
+                    <!-- Files injected by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Upload Modal -->
+<div class="modal" id="upload-modal">
+    <div class="modal-content glass-panel">
+        <div class="modal-header">
+            <h3>Upload & Encrypt</h3>
+            <button class="close-btn" onclick="closeModal('upload-modal')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="upload-zone" id="drop-zone">
+                <i class="fas fa-file-shield upload-icon"></i>
+                <p>Drag & drop a file or <span class="text-primary">browse</span></p>
+                <input type="file" id="file-input" hidden>
+            </div>
+            <div id="upload-progress" class="hidden">
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+                <p class="status-text">Encrypting (AES-256)...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="modal" id="share-modal">
+    <div class="modal-content glass-panel">
+        <div class="modal-header">
+            <h3>Secure Share</h3>
+            <button class="close-btn" onclick="closeModal('share-modal')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <p style="margin-bottom:15px; color:var(--text-muted); font-size:14px;">Select a user to share with. The AES key will be encrypted using their RSA Public Key.</p>
+            <input type="hidden" id="share-file-id">
+            <div class="form-group">
+                <label>Target User</label>
+                <select id="share-user-select" class="form-control">
+                    <option value="">Select a user...</option>
+                </select>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="submitShare()">Share Securely</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
